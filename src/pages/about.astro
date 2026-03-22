@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+import BreadcrumbNav from '../components/BreadcrumbNav.astro';
+import { NAP, PROVIDER, IMAGES } from '../lib/data';
+import { Heart, Target, BookOpen, Users } from 'lucide-astro';
+
+const values = [
+  { icon: Heart, title: "Patient-First Care", description: "Every treatment plan starts with listening. We take the time to understand your pain, your lifestyle, and your goals before recommending any course of action." },
+  { icon: Target, title: "Targeted Treatments", description: "We use minimally invasive, image-guided procedures to deliver relief directly to the source of your pain — reducing recovery time and maximizing results." },
+  { icon: BookOpen, title: "Evidence-Based", description: "Our approach is grounded in the latest peer-reviewed research and clinical guidelines, ensuring you receive treatments proven to be safe and effective." },
+  { icon: Users, title: "Collaborative Approach", description: "We work closely with your primary care physician, surgeons, and physical therapists to coordinate a comprehensive pain management strategy." },
+];
+
+const physicianSchema = {
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  name: PROVIDER.fullName,
+  description: PROVIDER.bio,
+  image: PROVIDER.photo,
+  medicalSpecialty: "Pain Medicine",
+  telephone: NAP.phoneTel,
+  url: `${NAP.website}/about`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: NAP.street,
+    addressLocality: NAP.city,
+    addressRegion: NAP.state,
+    postalCode: NAP.zip,
+    addressCountry: "US",
+  },
+};
+---
+
+<BaseLayout
+  title={`About ${PROVIDER.fullName} | ${NAP.name}`}
+  description={PROVIDER.bio}
+  canonical={`${NAP.website}/about`}
+  schema={physicianSchema}
+>
+  <!-- Hero -->
+  <section class="relative min-h-[400px] md:min-h-[500px] flex items-center">
+    <div class="absolute inset-0">
+      <img src={IMAGES.heroAbout} alt="About Hudson Pain and Spine" class="w-full h-full object-cover" width={1920} height={600} fetchpriority="high" />
+      <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(45,52,54,0.82) 0%, rgba(45,52,54,0.55) 100%);"></div>
+    </div>
+    <div class="container relative z-10 py-20 md:py-28">
+      <BreadcrumbNav items={[
+        { label: "Home", href: "/" },
+        { label: "About" },
+      ]} />
+      <h1 class="text-4xl md:text-5xl lg:text-6xl leading-tight max-w-3xl" style="font-family: var(--font-heading); color: #fff;">
+        About {PROVIDER.name}
+      </h1>
+      <p class="text-lg md:text-xl mt-4 max-w-2xl leading-relaxed" style="font-family: var(--font-body); color: rgba(255,255,255,0.9);">
+        {PROVIDER.title}
+      </p>
+    </div>
+  </section>
+
+  <!-- Bio Section -->
+  <section class="py-16 md:py-24 fade-up" style="background-color: #fff;">
+    <div class="container">
+      <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div class="flex justify-center">
+          <img
+            src={PROVIDER.photo}
+            alt={PROVIDER.fullName}
+            class="rounded-full w-64 h-64 md:w-80 md:h-80 object-cover shadow-lg"
+            width={320}
+            height={320}
+          />
+        </div>
+        <div>
+          <h2 class="text-3xl md:text-4xl mb-6" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+            {PROVIDER.fullName}
+          </h2>
+          <p class="text-lg leading-relaxed mb-6" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.85;">
+            {PROVIDER.bio}
+          </p>
+          <ul class="space-y-3">
+            {PROVIDER.certifications.map((cert) => (
+              <li class="flex items-start gap-3" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                <span class="mt-1.5 w-2 h-2 rounded-full flex-shrink-0" style="background-color: var(--color-blue);"></span>
+                <span>{cert}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy Section -->
+  <section class="py-16 md:py-24 fade-up" style="background-color: var(--color-sky);">
+    <div class="container">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl mb-8" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+          Our Philosophy
+        </h2>
+        <blockquote class="text-xl md:text-2xl leading-relaxed italic" style="font-family: var(--font-body); color: var(--color-charcoal);">
+          "{PROVIDER.philosophy}"
+        </blockquote>
+        <p class="mt-6 text-base font-semibold" style="font-family: var(--font-body); color: var(--color-blue);">
+          — {PROVIDER.fullName}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="py-16 md:py-24 fade-up" style="background-color: #fff;">
+    <div class="container">
+      <h2 class="text-3xl md:text-4xl text-center mb-12" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+        What Sets Us Apart
+      </h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {values.map(({ icon: Icon, title, description }) => (
+          <div class="p-6 rounded-xl text-center" style="background-color: var(--color-sky); border: 1px solid var(--color-border-custom);">
+            <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style="background-color: var(--color-blue);">
+              <Icon size={24} style="color: #fff;" />
+            </div>
+            <h3 class="text-lg mb-2" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+              {title}
+            </h3>
+            <p class="text-sm leading-relaxed" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.75;">
+              {description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection />
+</BaseLayout>

@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTASection from '../../components/CTASection.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import { NAP, LOCATIONS } from '../../lib/data';
+import { MapPin, Phone, Clock, Users, Navigation } from 'lucide-astro';
+
+export function getStaticPaths() {
+  return LOCATIONS.map((loc) => ({
+    params: { slug: loc.slug },
+    props: { location: loc },
+  }));
+}
+
+const { location } = Astro.props;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: `Hudson Pain and Spine — ${location.name}`,
+  telephone: "+12016059000",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: location.address,
+    addressLocality: location.city,
+    addressRegion: location.state,
+    postalCode: location.zip,
+    addressCountry: "US",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: location.lat,
+    longitude: location.lng,
+  },
+  openingHoursSpecification: location.isPrimary
+    ? [{
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "17:00",
+      }]
+    : [],
+  parentOrganization: {
+    "@type": "MedicalBusiness",
+    name: "Hudson Pain and Spine",
+    url: "https://www.hudsonpain.com",
+  },
+};
+
+const mapsEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${location.lat},${location.lng}&zoom=15`;
+---
+
+<BaseLayout
+  title={`${location.name} | Hudson Pain and Spine — ${location.city}, ${location.state}`}
+  description={`Visit Hudson Pain and Spine in ${location.city}, ${location.state}. ${location.county} pain management office serving ${location.communities.join(', ')}.`}
+  canonical={`https://www.hudsonpain.com/locations/${location.slug}`}
+  schema={schema}
+>
+  <!-- Hero -->
+  <section class="py-20 md:py-28 fade-up" style="background-color: var(--color-charcoal);">
+    <div class="container text-center">
+      <h1 class="text-4xl md:text-5xl mb-4" style="font-family: var(--font-heading); color: #fff;">
+        {location.name}
+      </h1>
+      <p class="text-lg max-w-2xl mx-auto" style="font-family: var(--font-body); color: rgba(255,255,255,0.8);">
+        Pain management in {location.county}, serving {location.city} and surrounding communities.
+      </p>
+    </div>
+  </section>
+
+  <!-- Breadcrumb + Details -->
+  <section class="py-16 md:py-20" style="background-color: #fff;">
+    <div class="container">
+      <BreadcrumbNav items={[
+        { label: "Home", href: "/" },
+        { label: "Locations", href: "/locations" },
+        { label: `${location.city}, ${location.state}` },
+      ]} />
+
+      <div class="fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-8">
+          <!-- Info -->
+          <div>
+            {location.isPrimary && (
+              <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full mb-6" style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);">Main Office</span>
+            )}
+
+            <h2 class="text-2xl md:text-3xl mb-6" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+              Office Information
+            </h2>
+
+            <div class="flex flex-col gap-5 mb-8">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background-color: var(--color-sky); color: var(--color-blue);">
+                  <MapPin size={20} />
+                </div>
+                <div>
+                  <p class="font-semibold text-sm mb-0.5" style="font-family: var(--font-body); color: var(--color-charcoal);">Address</p>
+                  <p class="text-sm" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.75;">
+                    {location.address}<br />{location.city}, {location.state} {location.zip}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background-color: var(--color-sky); color: var(--color-blue);">
+                  <Phone size={20} />
+                </div>
+                <div>
+                  <p class="font-semibold text-sm mb-0.5" style="font-family: var(--font-body); color: var(--color-charcoal);">Phone</p>
+                  <a href={`tel:${NAP.phoneTel}`} class="text-sm no-underline" style="font-family: var(--font-body); color: var(--color-blue);">
+                    {location.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background-color: var(--color-sky); color: var(--color-blue);">
+                  <Clock size={20} />
+                </div>
+                <div>
+                  <p class="font-semibold text-sm mb-0.5" style="font-family: var(--font-body); color: var(--color-charcoal);">Hours</p>
+                  <p class="text-sm" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.75;">
+                    {location.hours}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background-color: var(--color-sky); color: var(--color-blue);">
+                  <Navigation size={20} />
+                </div>
+                <div>
+                  <p class="font-semibold text-sm mb-0.5" style="font-family: var(--font-body); color: var(--color-charcoal);">Get Directions</p>
+                  <a
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${location.lat},${location.lng}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm no-underline"
+                    style="font-family: var(--font-body); color: var(--color-blue);"
+                  >
+                    Open in Google Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Communities Served -->
+            <h3 class="text-xl mb-4" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+              Communities Served
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {location.communities.map((community: string) => (
+                <span class="text-sm px-3 py-1.5 rounded-full" style="background-color: var(--color-sky); color: var(--color-charcoal); font-family: var(--font-body);">
+                  {community}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Map -->
+          <div>
+            <div class="rounded-xl overflow-hidden border" style="border-color: var(--color-border-custom);">
+              <iframe
+                src={mapsEmbedUrl}
+                width="100%"
+                height="450"
+                style="border:0;"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title={`Map of Hudson Pain and Spine ${location.name}`}
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

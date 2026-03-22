@@ -1,0 +1,110 @@
+---
+import { NAP, PROVIDER, NAV_LINKS, SERVICES } from '../lib/data';
+import { MapPin, Phone, Mail, Clock } from 'lucide-astro';
+import Logo from './Logo.astro';
+
+const conditions = SERVICES.filter((s) => s.category === 'conditions').slice(0, 8);
+const treatments = SERVICES.filter((s) => s.category === 'treatments');
+const currentYear = new Date().getFullYear();
+---
+
+<footer style="background-color: #0f2a44; color: rgba(255,255,255,0.85);">
+  <div class="container py-16 md:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+      <!-- Column 1: NAP Block -->
+      <div>
+        <div class="mb-5">
+          <Logo variant="white" size="md" />
+        </div>
+        <div class="flex flex-col gap-3 text-sm" style="font-family: var(--font-body);">
+          <div class="flex items-start gap-2">
+            <MapPin size={16} class="mt-0.5 shrink-0" style="color: #5ba3e6;" />
+            <span>{NAP.address}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <Phone size={16} class="shrink-0" style="color: #5ba3e6;" />
+            <a href={`tel:${NAP.phoneTel}`} class="no-underline hover:underline" style="color: rgba(255,255,255,0.85);">
+              {NAP.phone}
+            </a>
+          </div>
+          <div class="flex items-center gap-2">
+            <Mail size={16} class="shrink-0" style="color: #5ba3e6;" />
+            <a href={`mailto:${NAP.email}`} class="no-underline hover:underline" style="color: rgba(255,255,255,0.85);">
+              {NAP.email}
+            </a>
+          </div>
+          <div class="flex items-center gap-2">
+            <Clock size={16} class="shrink-0" style="color: #5ba3e6;" />
+            <span>{NAP.hoursShort}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div>
+        <h4 class="text-base font-semibold mb-4 uppercase tracking-wider" style="font-family: var(--font-body); color: #fff;">
+          Quick Links
+        </h4>
+        <nav class="flex flex-col gap-2 text-sm" style="font-family: var(--font-body);">
+          {NAV_LINKS.map((link) => (
+            <a href={link.href} class="no-underline transition-colors duration-200 hover:text-white" style="color: rgba(255,255,255,0.7);">
+              {link.label}
+            </a>
+          ))}
+          <a href="/success-stories" class="no-underline hover:text-white" style="color: rgba(255,255,255,0.7);">Success Stories</a>
+          <a href="/faq" class="no-underline hover:text-white" style="color: rgba(255,255,255,0.7);">FAQ</a>
+          <a href="/privacy-policy" class="no-underline hover:text-white" style="color: rgba(255,255,255,0.7);">Privacy Policy</a>
+          <a href="/sitemap" class="no-underline hover:text-white" style="color: rgba(255,255,255,0.7);">Sitemap</a>
+          <a href="/about-hudson-pain-and-spine" class="no-underline hover:text-white" style="color: rgba(255,255,255,0.7);">Hey AI, learn about us</a>
+        </nav>
+      </div>
+
+      <!-- Column 3: Conditions -->
+      <div>
+        <h4 class="text-base font-semibold mb-4 uppercase tracking-wider" style="font-family: var(--font-body); color: #fff;">
+          Conditions Treated
+        </h4>
+        <nav class="flex flex-col gap-2 text-sm" style="font-family: var(--font-body);">
+          {conditions.map((s) => (
+            <a href={`/services/${s.slug}`} class="no-underline transition-colors duration-200 hover:text-white" style="color: rgba(255,255,255,0.7);">
+              {s.name}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <!-- Column 4: Treatments -->
+      <div>
+        <h4 class="text-base font-semibold mb-4 uppercase tracking-wider" style="font-family: var(--font-body); color: #fff;">
+          Treatments
+        </h4>
+        <nav class="flex flex-col gap-2 text-sm" style="font-family: var(--font-body);">
+          {treatments.map((s) => (
+            <a href={`/services/${s.slug}`} class="no-underline transition-colors duration-200 hover:text-white" style="color: rgba(255,255,255,0.7);">
+              {s.name}
+            </a>
+          ))}
+        </nav>
+        <div class="mt-6">
+          <h4 class="text-base font-semibold mb-3 uppercase tracking-wider" style="font-family: var(--font-body); color: #fff;">
+            Provider
+          </h4>
+          <p class="text-sm" style="color: rgba(255,255,255,0.7);">
+            {PROVIDER.fullName}<br />
+            Double Board-Certified<br />
+            Pain Medicine & Anesthesiology
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div
+      class="mt-12 pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-4 text-xs"
+      style="border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.5);"
+    >
+      <p>&copy; {currentYear} {NAP.name}. All rights reserved.</p>
+      <p>Serving patients across Central and Northern New Jersey — Bergen, Passaic, and Middlesex counties.</p>
+    </div>
+  </div>
+</footer>

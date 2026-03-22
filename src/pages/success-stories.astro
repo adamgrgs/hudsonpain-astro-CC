@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+import { SUCCESS_STORIES } from '../lib/data';
+import { Heart, MapPin, Stethoscope, CheckCircle } from 'lucide-astro';
+---
+
+<BaseLayout
+  title="Patient Success Stories | Hudson Pain and Spine — Englewood NJ"
+  description="Read real patient success stories from Hudson Pain and Spine. Learn how Dr. Saurabh Dang has helped patients across New Jersey find lasting pain relief."
+  canonical="https://www.hudsonpain.com/success-stories"
+  keywords="pain management success stories, patient outcomes, Hudson Pain and Spine, chronic pain relief NJ"
+>
+  <!-- Hero -->
+  <section class="py-20 md:py-28 fade-up" style="background-color: var(--color-charcoal);">
+    <div class="container text-center">
+      <h1 class="text-4xl md:text-5xl mb-4" style="font-family: var(--font-heading); color: #fff;">
+        Patient Success Stories
+      </h1>
+      <p class="text-lg max-w-2xl mx-auto" style="font-family: var(--font-body); color: rgba(255,255,255,0.8);">
+        Real stories of recovery from patients across Bergen County and Northern New Jersey.
+      </p>
+    </div>
+  </section>
+
+  <!-- Stories -->
+  <section class="py-20 md:py-28" style="background-color: #fff;">
+    <div class="container">
+      <div class="fade-up">
+        <div class="flex flex-col gap-8 max-w-4xl mx-auto">
+          {SUCCESS_STORIES.map((story) => (
+            <div class="p-8 md:p-10 rounded-xl border" style="background-color: #fff; border-color: var(--color-border-custom);">
+              <div class="flex flex-wrap items-center gap-3 mb-6">
+                <h2 class="text-2xl" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+                  {story.name}, Age {story.age}
+                </h2>
+                <span class="text-xs px-3 py-1 rounded-full font-semibold" style="background-color: var(--color-sky); color: var(--color-charcoal); font-family: var(--font-body);">
+                  {story.town}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div class="flex items-center gap-2">
+                  <Stethoscope size={16} style="color: var(--color-blue);" />
+                  <span class="text-sm" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                    <strong>Condition:</strong> {story.condition}
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <Heart size={16} style="color: var(--color-blue);" />
+                  <span class="text-sm" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                    <strong>Treatment:</strong> {story.treatment}
+                  </span>
+                </div>
+              </div>
+
+              <p class="text-base leading-relaxed mb-6" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+                {story.story}
+              </p>
+
+              <div class="p-4 rounded-lg flex items-start gap-3" style="background-color: var(--color-sky);">
+                <CheckCircle size={20} class="shrink-0 mt-0.5" style="color: var(--color-blue);" />
+                <div>
+                  <p class="font-semibold text-sm mb-1" style="font-family: var(--font-body); color: var(--color-charcoal);">Outcome</p>
+                  <p class="text-sm leading-relaxed" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+                    {story.outcome}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p class="text-center text-xs mt-10" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.5;">
+          Results may vary. Individual outcomes depend on condition severity, treatment response, and other factors. Consult with Dr. Dang to determine the best treatment plan for you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

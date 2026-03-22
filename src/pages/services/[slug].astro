@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTASection from '../../components/CTASection.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import { NAP, PROVIDER, SERVICES } from '../../lib/data';
+import { Phone, Mail, MapPin, Clock, ChevronRight } from 'lucide-astro';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+
+const relatedServices = SERVICES.filter(
+  (s) => s.category === service.category && s.slug !== service.slug
+).slice(0, 5);
+
+const categoryLabel =
+  service.category === 'conditions' ? 'Conditions Treated' :
+  service.category === 'treatments' ? 'Treatment Options' :
+  'Vascular Care';
+
+const procedureSchema = {
+  "@context": "https://schema.org",
+  "@type": "MedicalProcedure",
+  name: service.name,
+  description: service.description,
+  url: `${NAP.website}/services/${service.slug}`,
+  procedureType: "http://schema.org/NoninvasiveProcedure",
+  performer: {
+    "@type": "Physician",
+    name: PROVIDER.fullName,
+    telephone: NAP.phoneTel,
+  },
+  location: {
+    "@type": "MedicalClinic",
+    name: NAP.name,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: NAP.street,
+      addressLocality: NAP.city,
+      addressRegion: NAP.state,
+      postalCode: NAP.zip,
+      addressCountry: "US",
+    },
+  },
+};
+---
+
+<BaseLayout
+  title={`${service.name} Treatment in Englewood NJ | ${NAP.name}`}
+  description={service.description}
+  canonical={`${NAP.website}/services/${service.slug}`}
+  schema={procedureSchema}
+>
+  <!-- Hero -->
+  <section class="relative py-16 md:py-24" style="background-color: var(--color-charcoal);">
+    <div class="container relative z-10">
+      <BreadcrumbNav items={[
+        { label: "Home", href: "/" },
+        { label: "Services", href: "/services" },
+        { label: service.name },
+      ]} />
+      <h1 class="text-4xl md:text-5xl leading-tight max-w-3xl mt-2" style="font-family: var(--font-heading); color: #fff;">
+        {service.name}
+      </h1>
+      <p class="mt-3 text-sm font-semibold uppercase tracking-wider" style="font-family: var(--font-body); color: var(--color-blue);">
+        {categoryLabel}
+      </p>
+    </div>
+  </section>
+
+  <!-- Content + Sidebar -->
+  <section class="py-16 md:py-24 fade-up" style="background-color: #fff;">
+    <div class="container">
+      <div class="grid lg:grid-cols-3 gap-12">
+        <!-- Main Content -->
+        <div class="lg:col-span-2">
+          <div class="prose max-w-none">
+            <p class="text-lg leading-relaxed mb-6" style="font-family: var(--font-body); color: var(--color-charcoal);">
+              {service.description}
+            </p>
+            <p class="leading-relaxed mb-6" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.85;">
+              At {NAP.name}, {PROVIDER.fullName} provides expert {service.name.toLowerCase()} treatment using the latest minimally invasive techniques. Our goal is to help you find lasting relief so you can return to the activities you enjoy.
+            </p>
+            <h2 class="text-2xl mt-10 mb-4" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+              Why Choose {NAP.name} for {service.name}?
+            </h2>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-start gap-3" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                <span class="mt-1.5 w-2 h-2 rounded-full flex-shrink-0" style="background-color: var(--color-blue);"></span>
+                <span>Double board-certified specialist with fellowship training in interventional pain management</span>
+              </li>
+              <li class="flex items-start gap-3" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                <span class="mt-1.5 w-2 h-2 rounded-full flex-shrink-0" style="background-color: var(--color-blue);"></span>
+                <span>Minimally invasive, image-guided procedures for precision and safety</span>
+              </li>
+              <li class="flex items-start gap-3" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                <span class="mt-1.5 w-2 h-2 rounded-full flex-shrink-0" style="background-color: var(--color-blue);"></span>
+                <span>Personalized treatment plans tailored to your unique condition and goals</span>
+              </li>
+              <li class="flex items-start gap-3" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                <span class="mt-1.5 w-2 h-2 rounded-full flex-shrink-0" style="background-color: var(--color-blue);"></span>
+                <span>Convenient locations across Bergen, Passaic, and Middlesex counties</span>
+              </li>
+            </ul>
+            <h2 class="text-2xl mt-10 mb-4" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+              Schedule Your Consultation
+            </h2>
+            <p class="leading-relaxed" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.85;">
+              If you are experiencing symptoms related to {service.name.toLowerCase()}, don't wait to seek treatment. Call our office at <a href={`tel:${NAP.phoneTel}`} style="color: var(--color-blue); font-weight: 600;">{NAP.phone}</a> or <a href={NAP.zocdocUrl} target="_blank" rel="noopener noreferrer" style="color: var(--color-blue); font-weight: 600;">book online</a> to schedule a consultation with {PROVIDER.name}.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-1">
+          <!-- Contact Card -->
+          <div class="rounded-xl p-6 mb-8" style="background-color: var(--color-sky); border: 1px solid var(--color-border-custom);">
+            <h3 class="text-xl mb-4" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+              Contact Us
+            </h3>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                <MapPin size={18} class="mt-0.5 flex-shrink-0" style="color: var(--color-blue);" />
+                <span class="text-sm">{NAP.address}</span>
+              </li>
+              <li class="flex items-center gap-3" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                <Phone size={18} class="flex-shrink-0" style="color: var(--color-blue);" />
+                <a href={`tel:${NAP.phoneTel}`} class="text-sm no-underline" style="color: var(--color-charcoal);">{NAP.phone}</a>
+              </li>
+              <li class="flex items-center gap-3" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                <Mail size={18} class="flex-shrink-0" style="color: var(--color-blue);" />
+                <a href={`mailto:${NAP.email}`} class="text-sm no-underline" style="color: var(--color-charcoal);">{NAP.email}</a>
+              </li>
+              <li class="flex items-center gap-3" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                <Clock size={18} class="flex-shrink-0" style="color: var(--color-blue);" />
+                <span class="text-sm">{NAP.hoursShort}</span>
+              </li>
+            </ul>
+            <a
+              href={`tel:${NAP.phoneTel}`}
+              class="flex items-center justify-center gap-2 w-full mt-6 px-6 py-3 rounded-lg text-sm font-semibold no-underline transition-all duration-200 hover:scale-[1.02]"
+              style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);"
+            >
+              <Phone size={16} />
+              Call Now
+            </a>
+          </div>
+
+          <!-- Related Services -->
+          {relatedServices.length > 0 && (
+            <div class="rounded-xl p-6" style="background-color: var(--color-sky); border: 1px solid var(--color-border-custom);">
+              <h3 class="text-xl mb-4" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+                Related Services
+              </h3>
+              <ul class="space-y-2">
+                {relatedServices.map((related) => (
+                  <li>
+                    <a
+                      href={`/services/${related.slug}`}
+                      class="flex items-center gap-2 py-2 text-sm no-underline transition-colors duration-200"
+                      style="font-family: var(--font-body); color: var(--color-charcoal);"
+                    >
+                      <ChevronRight size={14} style="color: var(--color-blue);" />
+                      {related.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection />
+</BaseLayout>

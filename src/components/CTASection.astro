@@ -1,0 +1,63 @@
+---
+import { NAP } from '../lib/data';
+import { Phone } from 'lucide-astro';
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+  variant?: 'blue' | 'sky';
+}
+
+const {
+  heading = "Ready to Find Relief from Pain?",
+  subheading = "Schedule your consultation with Dr. Saurabh Dang at our Englewood office.",
+  variant = "blue",
+} = Astro.props;
+
+const isSage = variant === 'blue';
+---
+
+<section
+  class="py-20 md:py-28 fade-up"
+  style={`background-color: ${isSage ? 'var(--color-blue)' : 'var(--color-sky)'};`}
+>
+  <div class="container text-center">
+    <h2
+      class="text-3xl md:text-4xl mb-4"
+      style={`font-family: var(--font-heading); color: ${isSage ? '#fff' : 'var(--color-charcoal)'};`}
+    >
+      {heading}
+    </h2>
+    <p
+      class="text-lg mb-8 max-w-2xl mx-auto"
+      style={`font-family: var(--font-body); color: ${isSage ? 'rgba(255,255,255,0.9)' : 'var(--color-charcoal)'}; opacity: ${isSage ? '1' : '0.75'};`}
+    >
+      {subheading}
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a
+        href={`tel:${NAP.phoneTel}`}
+        class="flex items-center gap-2 px-8 py-4 rounded-lg text-base font-semibold no-underline transition-all duration-200 hover:scale-[1.02]"
+        style={`background-color: ${isSage ? '#fff' : 'var(--color-blue)'}; color: ${isSage ? 'var(--color-blue)' : '#fff'}; font-family: var(--font-body);`}
+      >
+        <Phone size={18} />
+        Call {NAP.phone}
+      </a>
+      <a
+        href={NAP.zocdocUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-2 px-8 py-4 rounded-lg text-base font-semibold no-underline transition-all duration-200 hover:scale-[1.02] border-2"
+        style={`border-color: ${isSage ? '#fff' : 'var(--color-blue)'}; color: ${isSage ? '#fff' : 'var(--color-blue)'}; background-color: transparent; font-family: var(--font-body);`}
+      >
+        Book Online
+      </a>
+    </div>
+    <p
+      class="mt-6 text-sm"
+      style={`color: ${isSage ? 'rgba(255,255,255,0.7)' : 'var(--color-charcoal)'}; opacity: ${isSage ? '1' : '0.5'}; font-family: var(--font-body);`}
+    >
+      Serving patients across Central and Northern New Jersey — Bergen, Passaic, and Middlesex counties.
+    </p>
+  </div>
+</section>

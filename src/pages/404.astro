@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NAP } from '../lib/data';
+import { Home, Phone } from 'lucide-astro';
+---
+
+<BaseLayout
+  title="Page Not Found | Hudson Pain and Spine"
+  description="The page you are looking for could not be found. Return to the Hudson Pain and Spine homepage or call us for assistance."
+>
+  <section class="py-28 md:py-40" style="background-color: #fff;">
+    <div class="container">
+      <div class="text-center max-w-lg mx-auto fade-up">
+        <p class="text-8xl font-bold mb-4" style="font-family: var(--font-heading); color: var(--color-blue); opacity: 0.3;">
+          404
+        </p>
+        <h1 class="text-3xl md:text-4xl mb-4" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+          Page Not Found
+        </h1>
+        <p class="text-base leading-relaxed mb-8" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.7;">
+          The page you are looking for may have been moved or no longer exists. Please return to our homepage or give us a call for assistance.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="/" class="flex items-center gap-2 px-8 py-4 rounded-lg text-base font-semibold no-underline transition-all duration-200 hover:scale-[1.02]" style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);">
+            <Home size={18} />
+            Back to Homepage
+          </a>
+          <a href={`tel:${NAP.phoneTel}`} class="flex items-center gap-2 px-8 py-4 rounded-lg text-base font-semibold no-underline transition-all duration-200 hover:scale-[1.02] border-2" style="border-color: var(--color-blue); color: var(--color-blue); font-family: var(--font-body);">
+            <Phone size={18} />
+            Call {NAP.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

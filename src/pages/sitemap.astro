@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SERVICES, LOCATIONS, BLOG_POSTS } from '../lib/data';
+import { ChevronRight } from 'lucide-astro';
+
+const conditions = SERVICES.filter((s) => s.category === 'conditions');
+const treatments = SERVICES.filter((s) => s.category === 'treatments');
+const vascular = SERVICES.filter((s) => s.category === 'vascular');
+
+const sections = [
+  {
+    title: "Main Pages",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "Testimonials", href: "/testimonials" },
+      { label: "Success Stories", href: "/success-stories" },
+      { label: "FAQ", href: "/faq" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+    ],
+  },
+  {
+    title: "Services — Conditions Treated",
+    links: conditions.map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
+  },
+  {
+    title: "Services — Treatments",
+    links: treatments.map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
+  },
+  {
+    title: "Services — Vascular Care",
+    links: vascular.map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
+  },
+  {
+    title: "Blog",
+    links: BLOG_POSTS.map((p) => ({ label: p.title, href: `/blog/${p.slug}` })),
+  },
+  {
+    title: "Locations",
+    links: [
+      { label: "All Locations", href: "/locations" },
+      ...LOCATIONS.map((loc) => ({ label: loc.name, href: `/locations/${loc.slug}` })),
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Sitemap | Hudson Pain and Spine"
+  description="Browse all pages on the Hudson Pain and Spine website. Find information about services, locations, blog posts, and more."
+  canonical="https://www.hudsonpain.com/sitemap"
+>
+  <!-- Hero -->
+  <section class="py-16 md:py-20 fade-up" style="background-color: var(--color-charcoal);">
+    <div class="container text-center">
+      <h1 class="text-4xl md:text-5xl mb-4" style="font-family: var(--font-heading); color: #fff;">
+        Sitemap
+      </h1>
+      <p class="text-base" style="font-family: var(--font-body); color: rgba(255,255,255,0.7);">
+        A complete listing of all pages on our website.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sitemap Content -->
+  <section class="py-16 md:py-20" style="background-color: #fff;">
+    <div class="container">
+      <div class="fade-up max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          {sections.map((section) => (
+            <div>
+              <h2 class="text-xl mb-4 pb-2 border-b" style="font-family: var(--font-heading); color: var(--color-charcoal); border-color: var(--color-border-custom);">
+                {section.title}
+              </h2>
+              <ul class="flex flex-col gap-2">
+                {section.links.map((link) => (
+                  <li>
+                    <a href={link.href} class="inline-flex items-center gap-1 text-sm no-underline transition-colors duration-200 hover:underline" style="color: var(--color-blue); font-family: var(--font-body);">
+                      <ChevronRight size={12} />
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

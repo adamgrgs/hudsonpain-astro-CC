@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTASection from '../../components/CTASection.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import { NAP, IMAGES, SERVICES } from '../../lib/data';
+import { ChevronRight } from 'lucide-astro';
+
+const conditions = SERVICES.filter((s) => s.category === 'conditions');
+const treatments = SERVICES.filter((s) => s.category === 'treatments');
+const vascular = SERVICES.filter((s) => s.category === 'vascular');
+
+const categories = [
+  { title: "Conditions Treated", description: "Expert diagnosis and treatment for a wide range of pain conditions.", services: conditions },
+  { title: "Treatment Options", description: "Advanced, minimally invasive procedures for lasting pain relief.", services: treatments },
+  { title: "Vascular Care", description: "Comprehensive vascular treatments for improved circulation and comfort.", services: vascular },
+];
+---
+
+<BaseLayout
+  title={`Pain Management Services | ${NAP.name}`}
+  description="Comprehensive pain management services including epidural injections, nerve blocks, spinal cord stimulation, and treatment for back pain, neck pain, sciatica, and more."
+  canonical={`${NAP.website}/services`}
+>
+  <!-- Hero -->
+  <section class="relative min-h-[400px] md:min-h-[500px] flex items-center">
+    <div class="absolute inset-0">
+      <img src={IMAGES.heroServices} alt="Pain management services at Hudson Pain and Spine" class="w-full h-full object-cover" width={1920} height={600} fetchpriority="high" />
+      <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(45,52,54,0.82) 0%, rgba(45,52,54,0.55) 100%);"></div>
+    </div>
+    <div class="container relative z-10 py-20 md:py-28">
+      <BreadcrumbNav items={[
+        { label: "Home", href: "/" },
+        { label: "Services" },
+      ]} />
+      <h1 class="text-4xl md:text-5xl lg:text-6xl leading-tight max-w-3xl" style="font-family: var(--font-heading); color: #fff;">
+        Our Services
+      </h1>
+      <p class="text-lg md:text-xl mt-4 max-w-2xl leading-relaxed" style="font-family: var(--font-body); color: rgba(255,255,255,0.9);">
+        Comprehensive pain management and vascular care in Englewood, NJ.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services by Category -->
+  {categories.map((cat) => (
+    <section class="py-16 md:py-20 fade-up" style="background-color: #fff; border-bottom: 1px solid var(--color-border-custom);">
+      <div class="container">
+        <h2 class="text-3xl md:text-4xl mb-2" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+          {cat.title}
+        </h2>
+        <p class="text-lg mb-10" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.7;">
+          {cat.description}
+        </p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {cat.services.map((service) => (
+            <a
+              href={`/services/${service.slug}`}
+              class="group block p-6 rounded-xl no-underline transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
+              style="background-color: var(--color-sky); border: 1px solid var(--color-border-custom);"
+            >
+              <h3 class="text-lg mb-2 flex items-center justify-between" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+                {service.name}
+                <ChevronRight size={18} class="opacity-0 group-hover:opacity-100 transition-opacity duration-200" style="color: var(--color-blue);" />
+              </h3>
+              <p class="text-sm leading-relaxed" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.75;">
+                {service.description}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- CTA -->
+  <CTASection />
+</BaseLayout>

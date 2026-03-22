@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTASection from '../../components/CTASection.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import { NAP, LOCATIONS } from '../../lib/data';
+import { MapPin, Phone, Clock, ChevronRight, Users } from 'lucide-astro';
+---
+
+<BaseLayout
+  title="Locations | Hudson Pain and Spine — Englewood, Woodland Park & Edison NJ"
+  description="Hudson Pain and Spine has three convenient locations across New Jersey: Englewood (Bergen County), Woodland Park (Passaic County), and Edison (Middlesex County)."
+  canonical="https://www.hudsonpain.com/locations"
+  keywords="pain management locations NJ, pain doctor Englewood NJ, pain doctor Woodland Park NJ, pain doctor Edison NJ"
+>
+  <!-- Hero -->
+  <section class="py-20 md:py-28 fade-up" style="background-color: var(--color-charcoal);">
+    <div class="container text-center">
+      <h1 class="text-4xl md:text-5xl mb-4" style="font-family: var(--font-heading); color: #fff;">
+        Our Locations
+      </h1>
+      <p class="text-lg max-w-2xl mx-auto" style="font-family: var(--font-body); color: rgba(255,255,255,0.8);">
+        Three convenient offices across Central and Northern New Jersey — Bergen, Passaic, and Middlesex counties.
+      </p>
+    </div>
+  </section>
+
+  <!-- Locations Grid -->
+  <section class="py-20 md:py-28" style="background-color: #fff;">
+    <div class="container">
+      <div class="fade-up">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {LOCATIONS.map((loc) => (
+            <div class="p-8 rounded-xl border flex flex-col" style="background-color: #fff; border-color: var(--color-border-custom);">
+              {loc.isPrimary && (
+                <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full mb-4 self-start" style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);">Main Office</span>
+              )}
+              <h2 class="text-xl mb-4" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+                {loc.name}
+              </h2>
+
+              <div class="flex flex-col gap-3 text-sm mb-6" style="font-family: var(--font-body);">
+                <div class="flex items-start gap-2">
+                  <MapPin size={16} class="mt-0.5 shrink-0" style="color: var(--color-blue);" />
+                  <span style="color: var(--color-charcoal); opacity: 0.8;">{loc.address}, {loc.city}, {loc.state} {loc.zip}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <Phone size={16} class="shrink-0" style="color: var(--color-blue);" />
+                  <a href={`tel:${NAP.phoneTel}`} class="no-underline" style="color: var(--color-charcoal); opacity: 0.8;">{loc.phone}</a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <Clock size={16} class="shrink-0" style="color: var(--color-blue);" />
+                  <span style="color: var(--color-charcoal); opacity: 0.8;">{loc.hours}</span>
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <div class="flex items-center gap-2 mb-2">
+                  <Users size={16} style="color: var(--color-blue);" />
+                  <span class="text-sm font-semibold" style="font-family: var(--font-body); color: var(--color-charcoal);">Communities Served</span>
+                </div>
+                <p class="text-sm leading-relaxed" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.7;">
+                  {loc.communities.join(', ')}
+                </p>
+              </div>
+
+              <div class="mt-auto">
+                <a href={`/locations/${loc.slug}`} class="inline-flex items-center gap-1 text-sm font-semibold no-underline" style="color: var(--color-blue); font-family: var(--font-body);">
+                  View Location Details <ChevronRight size={14} />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

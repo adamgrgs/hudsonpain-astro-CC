@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+import { ALL_TESTIMONIALS } from '../lib/data';
+import { Quote } from 'lucide-astro';
+---
+
+<BaseLayout
+  title="Patient Testimonials | Hudson Pain and Spine — Englewood NJ"
+  description="Read what patients say about their pain management experience at Hudson Pain and Spine with Dr. Saurabh Dang in Englewood, NJ."
+  canonical="https://www.hudsonpain.com/testimonials"
+  keywords="pain management reviews, patient testimonials, Hudson Pain and Spine reviews, Dr. Dang reviews"
+>
+  <!-- Hero -->
+  <section class="py-20 md:py-28 fade-up" style="background-color: var(--color-charcoal);">
+    <div class="container text-center">
+      <h1 class="text-4xl md:text-5xl mb-4" style="font-family: var(--font-heading); color: #fff;">
+        Patient Testimonials
+      </h1>
+      <p class="text-lg max-w-2xl mx-auto" style="font-family: var(--font-body); color: rgba(255,255,255,0.8);">
+        Hear from real patients across Bergen County and Northern New Jersey about their experience with Dr. Dang.
+      </p>
+    </div>
+  </section>
+
+  <!-- Testimonials Grid -->
+  <section class="py-20 md:py-28" style="background-color: #fff;">
+    <div class="container">
+      <div class="fade-up">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {ALL_TESTIMONIALS.map((t) => (
+            <div class="p-8 rounded-xl border flex flex-col" style="background-color: #fff; border-color: var(--color-border-custom);">
+              <div class="mb-4" style="color: var(--color-blue); opacity: 0.3;">
+                <Quote size={32} />
+              </div>
+              <blockquote class="text-base leading-relaxed mb-6 italic flex-1" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                "{t.quote}"
+              </blockquote>
+              <div class="flex items-center justify-between pt-4 border-t" style="border-color: var(--color-border-custom);">
+                <div>
+                  <p class="font-semibold text-sm" style="font-family: var(--font-body); color: var(--color-charcoal);">{t.name}</p>
+                  <p class="text-xs mt-0.5" style="color: var(--color-charcoal); opacity: 0.6;">{t.condition} — {t.town}</p>
+                </div>
+                <span class="text-xs px-3 py-1 rounded-full font-semibold whitespace-nowrap" style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);">
+                  {t.driveTime} drive
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

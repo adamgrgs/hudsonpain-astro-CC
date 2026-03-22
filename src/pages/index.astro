@@ -1,0 +1,357 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+import { NAP, PROVIDER, IMAGES, SERVICES, LOCATIONS, INSURANCE_CARRIERS, TESTIMONIALS, HOMEPAGE_FAQ, NJ_PAIN_ANGLES } from '../lib/data';
+import { Phone, MapPin, Clock, Award, GraduationCap, Building2, Stethoscope, Bus, Snowflake, TreePine, Monitor, ChevronRight, Shield } from 'lucide-astro';
+
+const conditions = SERVICES.filter((s) => s.category === 'conditions');
+const treatments = SERVICES.filter((s) => s.category === 'treatments');
+const vascular = SERVICES.filter((s) => s.category === 'vascular');
+
+const categories = [
+  { title: "Conditions Treated", services: conditions },
+  { title: "Treatment Options", services: treatments },
+  { title: "Vascular Care", services: vascular },
+];
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": ["MedicalBusiness", "LocalBusiness"],
+  name: "Hudson Pain and Spine",
+  description: "Board-certified interventional pain management in Englewood, NJ.",
+  url: "https://www.hudsonpain.com",
+  telephone: "+12016059000",
+  email: "info@hudsonpain.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "25 Rockwood Place, Suite 335",
+    addressLocality: "Englewood",
+    addressRegion: "NJ",
+    postalCode: "07631",
+    addressCountry: "US",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 40.891197, longitude: -73.972515 },
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "17:00",
+  }],
+  priceRange: "$$",
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: HOMEPAGE_FAQ.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title="Pain Management in Englewood, Woodland Park & Edison NJ | Hudson Pain and Spine"
+  description="Board-certified pain management in Englewood, NJ. Dr. Saurabh Dang offers epidural injections, nerve blocks, and minimally invasive treatments."
+  canonical="https://www.hudsonpain.com"
+  keywords="pain management Englewood NJ, interventional pain management, back pain treatment, sciatica treatment, nerve block, epidural injection, Dr. Saurabh Dang, Hudson Pain and Spine, pain doctor NJ"
+  schema={[localBusinessSchema, faqSchema]}
+>
+  <!-- 1. Hero Section -->
+  <section class="relative min-h-[600px] md:min-h-[700px] flex items-center">
+    <div class="absolute inset-0">
+      <img src={IMAGES.heroMain} alt="Modern treatment room at Hudson Pain and Spine in Englewood NJ" class="w-full h-full object-cover" width={1920} height={800} fetchpriority="high" />
+      <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(45,52,54,0.82) 0%, rgba(45,52,54,0.55) 100%);"></div>
+    </div>
+    <div class="container relative z-10 py-20 md:py-28">
+      <div class="max-w-2xl">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight" style="font-family: var(--font-heading); color: #fff;">
+          Interventional Pain Management in Englewood, Woodland Park, and Edison, NJ
+        </h1>
+        <p class="text-lg md:text-xl mb-8 leading-relaxed" style="font-family: var(--font-body); color: rgba(255,255,255,0.9);">
+          Board-certified specialist {PROVIDER.fullName} provides advanced, minimally invasive pain treatments for patients across Bergen, Passaic, and Middlesex counties in New Jersey.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href={`tel:${NAP.phoneTel}`} class="flex items-center justify-center gap-2 px-8 py-4 rounded-lg text-base font-semibold no-underline transition-all duration-200 hover:scale-[1.02]" style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);">
+            <Phone size={18} />
+            Schedule Your Consultation
+          </a>
+          <a href={NAP.zocdocUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-8 py-4 rounded-lg text-base font-semibold no-underline transition-all duration-200 hover:scale-[1.02] border-2" style="border-color: rgba(255,255,255,0.5); color: #fff; font-family: var(--font-body);">
+            Book Online
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. NAP Trust Bar -->
+  <div style="background-color: var(--color-charcoal);">
+    <div class="container py-4 md:py-5">
+      <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-10 text-sm">
+        <div class="flex items-center gap-2" style="color: rgba(255,255,255,0.9);">
+          <MapPin size={16} style="color: var(--color-blue);" />
+          <span style="font-family: var(--font-body);">{NAP.address}</span>
+        </div>
+        <div class="flex items-center gap-2" style="color: rgba(255,255,255,0.9);">
+          <Phone size={16} style="color: var(--color-blue);" />
+          <a href={`tel:${NAP.phoneTel}`} class="no-underline" style="color: rgba(255,255,255,0.9); font-family: var(--font-body);">
+            {NAP.phone}
+          </a>
+        </div>
+        <div class="flex items-center gap-2" style="color: rgba(255,255,255,0.9);">
+          <Clock size={16} style="color: var(--color-blue);" />
+          <span style="font-family: var(--font-body);">{NAP.hoursShort}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. About Dr. Dang -->
+  <section class="py-20 md:py-28" style="background-color: #fff;">
+    <div class="container">
+      <div class="fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-2">
+            <div class="relative">
+              <img src={PROVIDER.photo} alt={`${PROVIDER.fullName} — Interventional Pain Management Specialist`} class="w-full aspect-square rounded-full shadow-lg object-cover" width={800} height={800} loading="lazy" />
+              <div class="absolute -bottom-4 -right-4 w-24 h-24 rounded-full -z-10" style="background-color: var(--color-blue); opacity: 0.2;"></div>
+            </div>
+          </div>
+          <div class="lg:col-span-3">
+            <p class="text-sm font-semibold uppercase tracking-widest mb-3" style="color: var(--color-blue); font-family: var(--font-body);">Your Pain Specialist</p>
+            <h2 class="text-3xl md:text-4xl mb-4" style="font-family: var(--font-heading); color: var(--color-charcoal);">Meet {PROVIDER.fullName}</h2>
+            <p class="text-base leading-relaxed mb-6" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">{PROVIDER.bio}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              {[
+                { text: "Double Board-Certified: Pain Medicine & Anesthesiology" },
+                { text: "Fellowship-Trained in Interventional Pain Management" },
+                { text: "MD + MBA: Clinical expertise meets healthcare leadership" },
+                { text: "3 NJ Locations: Bergen, Passaic, and Middlesex Counties" },
+              ].map((cred) => (
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background-color: var(--color-sky); color: var(--color-blue);">
+                    <Award size={20} />
+                  </div>
+                  <p class="text-sm leading-snug" style="font-family: var(--font-body); color: var(--color-charcoal);">{cred.text}</p>
+                </div>
+              ))}
+            </div>
+            <a href="/about" class="inline-flex items-center gap-2 text-base font-semibold no-underline transition-colors duration-200" style="color: var(--color-blue); font-family: var(--font-body);">
+              Learn More About Dr. Dang <ChevronRight size={18} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Services Grid -->
+  <section class="py-20 md:py-28" style="background-color: var(--color-sky);">
+    <div class="container">
+      <div class="fade-up">
+        <div class="mb-12 text-center">
+          <h2 class="text-3xl md:text-4xl mb-3" style="font-family: var(--font-heading); color: var(--color-charcoal);">Comprehensive Pain Management Services</h2>
+          <p class="text-lg max-w-2xl mx-auto" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.7;">From diagnosis to treatment, we offer a full range of interventional pain management services at our Englewood office.</p>
+        </div>
+        {categories.map((cat) => (
+          <div class="mb-12 last:mb-0">
+            <h3 class="text-xl mb-6" style="font-family: var(--font-heading); color: var(--color-charcoal);">{cat.title}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {cat.services.map((service) => (
+                <a href={`/services/${service.slug}`} class="group block p-6 rounded-xl border no-underline transition-all duration-200 hover:shadow-md hover:scale-[1.02]" style="background-color: #fff; border-color: var(--color-border-custom);">
+                  <h3 class="text-lg mb-2" style="font-family: var(--font-heading); color: var(--color-charcoal);">{service.name}</h3>
+                  <p class="text-sm leading-relaxed mb-3" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.7;">{service.description}</p>
+                  <span class="text-sm font-semibold inline-flex items-center gap-1" style="color: var(--color-blue); font-family: var(--font-body);">Learn More <ChevronRight size={14} /></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+        <div class="text-center mt-8">
+          <a href="/services" class="inline-flex items-center gap-2 px-8 py-4 rounded-lg text-base font-semibold no-underline transition-all duration-200 hover:scale-[1.02]" style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);">
+            View All Services <ChevronRight size={18} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. NJ Pain Angles -->
+  <section class="relative py-20 md:py-28 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src={IMAGES.bergenCounty} alt="Aerial view of Northern New Jersey" class="w-full h-full object-cover" loading="lazy" width={1920} height={800} />
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(45,52,54,0.88) 0%, rgba(45,52,54,0.92) 100%);"></div>
+    </div>
+    <div class="container relative z-10">
+      <div class="fade-up">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl mb-3" style="font-family: var(--font-heading); color: #fff;">Why New Jersey Residents Experience Pain</h2>
+          <p class="text-lg max-w-2xl mx-auto" style="font-family: var(--font-body); color: rgba(255,255,255,0.75);">Local lifestyle factors contribute to chronic pain conditions across Central and Northern New Jersey.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {NJ_PAIN_ANGLES.map((angle) => (
+            <div class="p-8 rounded-xl border" style="background-color: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.12); backdrop-filter: blur(8px);">
+              <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background-color: var(--color-blue); color: #fff;">
+                {angle.icon === 'bus' && <Bus size={28} />}
+                {angle.icon === 'snowflake' && <Snowflake size={28} />}
+                {angle.icon === 'activity' && <TreePine size={28} />}
+                {angle.icon === 'monitor' && <Monitor size={28} />}
+              </div>
+              <h3 class="text-xl mb-3" style="font-family: var(--font-heading); color: #fff;">{angle.title}</h3>
+              <p class="text-sm leading-relaxed" style="font-family: var(--font-body); color: rgba(255,255,255,0.75);">{angle.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Testimonials -->
+  <section class="py-20 md:py-28" style="background-color: #fff;">
+    <div class="container">
+      <div class="fade-up">
+        <div class="mb-12 text-center">
+          <h2 class="text-3xl md:text-4xl mb-3" style="font-family: var(--font-heading); color: var(--color-charcoal);">What Our Patients Say</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {TESTIMONIALS.map((t) => (
+            <div class="p-8 rounded-xl border" style="background-color: #fff; border-color: var(--color-border-custom);">
+              <blockquote class="text-base leading-relaxed mb-6 italic" style="font-family: var(--font-body); color: var(--color-charcoal);">"{t.quote}"</blockquote>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-semibold text-sm" style="font-family: var(--font-body); color: var(--color-charcoal);">{t.name}</p>
+                  <p class="text-xs mt-0.5" style="color: var(--color-charcoal); opacity: 0.6;">{t.condition} — {t.town}</p>
+                </div>
+                <span class="text-xs px-3 py-1 rounded-full font-semibold" style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);">{t.driveTime} from {t.town}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="text-center mt-10">
+          <a href="/testimonials" class="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold transition-colors shadow-lg text-lg no-underline" style="background-color: var(--color-blue); color: #fff;">
+            Read All 130+ Patient Reviews <ChevronRight size={20} />
+          </a>
+          <p class="text-sm mt-3" style="color: var(--color-charcoal); opacity: 0.5;">4.86/5 rating on Zocdoc from verified patients</p>
+          <a href="/success-stories" class="inline-flex items-center gap-1 font-semibold mt-4 text-sm no-underline" style="color: var(--color-blue);">Read Patient Success Stories <ChevronRight size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Locations -->
+  <section class="py-20 md:py-28" style="background-color: var(--color-sky);">
+    <div class="container">
+      <div class="fade-up">
+        <div class="mb-12 text-center">
+          <h2 class="text-3xl md:text-4xl mb-3" style="font-family: var(--font-heading); color: var(--color-charcoal);">Three Convenient New Jersey Locations</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {LOCATIONS.map((loc) => (
+            <div class="p-8 rounded-xl border" style="background-color: #fff; border-color: var(--color-border-custom);">
+              {loc.isPrimary && <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full mb-4" style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);">Main Office</span>}
+              <h3 class="text-xl mb-3" style="font-family: var(--font-heading); color: var(--color-charcoal);">{loc.city}, {loc.state}</h3>
+              <div class="flex flex-col gap-2 text-sm mb-4" style="font-family: var(--font-body);">
+                <div class="flex items-start gap-2">
+                  <MapPin size={16} class="mt-0.5 shrink-0" style="color: var(--color-blue);" />
+                  <span style="color: var(--color-charcoal); opacity: 0.8;">{loc.address}, {loc.city}, {loc.state} {loc.zip}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <Phone size={16} class="shrink-0" style="color: var(--color-blue);" />
+                  <a href={`tel:${NAP.phoneTel}`} class="no-underline" style="color: var(--color-charcoal); opacity: 0.8;">{loc.phone}</a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <Clock size={16} class="shrink-0" style="color: var(--color-blue);" />
+                  <span style="color: var(--color-charcoal); opacity: 0.8;">{loc.hours}</span>
+                </div>
+              </div>
+              <a href={`/locations/${loc.slug}`} class="inline-flex items-center gap-1 text-sm font-semibold no-underline" style="color: var(--color-blue); font-family: var(--font-body);">View Location Details <ChevronRight size={14} /></a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Insurance -->
+  <section class="py-20 md:py-28" style="background-color: #fff;">
+    <div class="container">
+      <div class="fade-up">
+        <div class="mb-12 text-center">
+          <h2 class="text-3xl md:text-4xl mb-3" style="font-family: var(--font-heading); color: var(--color-charcoal);">Insurance We Accept</h2>
+          <p class="text-lg max-w-2xl mx-auto" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.7;">We accept most major insurance plans to make pain management accessible for patients across Central and Northern New Jersey.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 max-w-4xl mx-auto">
+          {INSURANCE_CARRIERS.map((carrier) => (
+            <div class="flex items-center justify-center p-4 rounded-xl border text-center min-h-[80px]" style="background-color: #fff; border-color: var(--color-border-custom);">
+              <div class="flex items-center gap-2">
+                <Shield size={16} style="color: var(--color-blue);" class="shrink-0" />
+                <span class="text-xs font-semibold leading-tight" style="font-family: var(--font-body); color: var(--color-charcoal);">{carrier}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="text-center text-xs mt-6" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.5;">Coverage varies by plan. Contact our office to verify your specific benefits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section class="py-20 md:py-28" style="background-color: #fff;">
+    <div class="container">
+      <div class="fade-up">
+        <h2 class="text-3xl md:text-4xl mb-8 text-center" style="font-family: var(--font-heading); color: var(--color-charcoal);">Frequently Asked Questions</h2>
+        <div class="max-w-3xl mx-auto flex flex-col gap-3">
+          {HOMEPAGE_FAQ.map((item) => (
+            <div class="border rounded-xl overflow-hidden faq-item" style="border-color: var(--color-border-custom); background-color: #fff;">
+              <button class="faq-toggle w-full flex items-center justify-between p-5 text-left" style="font-family: var(--font-body);" aria-expanded="false">
+                <span class="font-semibold text-base pr-4" style="color: var(--color-charcoal);">{item.question}</span>
+                <svg class="shrink-0 w-5 h-5 transition-transform duration-300 faq-chevron" style="color: var(--color-blue);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="faq-content overflow-hidden transition-all duration-300" style="max-height: 0; opacity: 0;">
+                <p class="px-5 pb-5 text-base leading-relaxed" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.75;">{item.answer}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="text-center mt-8">
+          <a href="/faq" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-base font-semibold no-underline transition-all duration-200 hover:scale-[1.03] border-2" style="border-color: var(--color-blue); color: var(--color-blue); font-family: var(--font-body);">View All Frequently Asked Questions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. CTA Banner -->
+  <CTASection />
+</BaseLayout>
+
+<script>
+  document.querySelectorAll('.faq-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const content = item?.querySelector('.faq-content') as HTMLElement;
+      const chevron = item?.querySelector('.faq-chevron') as HTMLElement;
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-item').forEach((other) => {
+        if (other !== item) {
+          const otherContent = other.querySelector('.faq-content') as HTMLElement;
+          const otherChevron = other.querySelector('.faq-chevron') as HTMLElement;
+          other.querySelector('.faq-toggle')?.setAttribute('aria-expanded', 'false');
+          if (otherContent) { otherContent.style.maxHeight = '0'; otherContent.style.opacity = '0'; }
+          otherChevron?.classList.remove('rotate-180');
+        }
+      });
+      if (isOpen) {
+        btn.setAttribute('aria-expanded', 'false');
+        content.style.maxHeight = '0';
+        content.style.opacity = '0';
+        chevron?.classList.remove('rotate-180');
+      } else {
+        btn.setAttribute('aria-expanded', 'true');
+        content.style.maxHeight = '500px';
+        content.style.opacity = '1';
+        chevron?.classList.add('rotate-180');
+      }
+    });
+  });
+</script>

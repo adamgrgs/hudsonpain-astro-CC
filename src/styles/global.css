@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+ * Hudson Pain & Spine — Blue & White Medical Theme
+ * Colors: Medical Blue, Navy, White, Light Gray, Sky accent
+ * Fonts: DM Serif Display (headings), Source Sans 3 (body)
+ */
+
+@theme inline {
+  --color-charcoal: oklch(0.25 0.015 240);
+  --color-navy: oklch(0.30 0.10 250);
+  --color-blue: oklch(0.50 0.18 250);
+  --color-blue-light: oklch(0.58 0.16 250);
+  --color-sky: oklch(0.92 0.03 240);
+  --color-sky-light: oklch(0.96 0.015 240);
+  --color-ice: oklch(0.98 0.005 240);
+  --color-white: oklch(1 0 0);
+  --color-border-custom: oklch(0.90 0.015 240);
+
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-body: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-charcoal;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  @media (min-width: 768px) {
+    body {
+      font-size: 18px;
+    }
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-charcoal);
+  }
+  a {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stagger-children > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .stagger-children.visible > *:nth-child(1) { transition-delay: 0s; opacity: 1; transform: translateY(0); }
+  .stagger-children.visible > *:nth-child(2) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+  .stagger-children.visible > *:nth-child(3) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+  .stagger-children.visible > *:nth-child(4) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+  .stagger-children.visible > *:nth-child(5) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+  .stagger-children.visible > *:nth-child(6) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+
+  .prose h2 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-charcoal);
+  }
+  .prose h3 {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-charcoal);
+  }
+  .prose p {
+    margin-bottom: 1.25rem;
+  }
+  .prose ul, .prose ol {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+  }
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+  .prose ul li {
+    list-style-type: disc;
+  }
+  .prose ol li {
+    list-style-type: decimal;
+  }
+  .prose a {
+    color: var(--color-blue);
+    text-decoration: underline;
+  }
+  .prose a:hover {
+    color: var(--color-navy);
+  }
+  .prose strong {
+    font-weight: 600;
+  }
+  .prose blockquote {
+    border-left: 4px solid var(--color-blue);
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: var(--color-charcoal);
+    opacity: 0.85;
+  }
+}

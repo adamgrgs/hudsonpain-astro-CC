@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+import { ALL_FAQ, NAP } from '../lib/data';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: ALL_FAQ.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title="Frequently Asked Questions | Hudson Pain and Spine — Englewood NJ"
+  description="Find answers to common questions about pain management, insurance, appointments, and treatments at Hudson Pain and Spine in Englewood, NJ."
+  canonical="https://www.hudsonpain.com/faq"
+  keywords="pain management FAQ, pain doctor questions, Hudson Pain and Spine FAQ, insurance accepted NJ pain management"
+  schema={faqSchema}
+>
+  <!-- Hero -->
+  <section class="py-20 md:py-28 fade-up" style="background-color: var(--color-charcoal);">
+    <div class="container text-center">
+      <h1 class="text-4xl md:text-5xl mb-4" style="font-family: var(--font-heading); color: #fff;">
+        Frequently Asked Questions
+      </h1>
+      <p class="text-lg max-w-2xl mx-auto" style="font-family: var(--font-body); color: rgba(255,255,255,0.8);">
+        Answers to common questions about our practice, treatments, insurance, and what to expect at your visit.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="py-20 md:py-28" style="background-color: #fff;">
+    <div class="container">
+      <div class="fade-up">
+        <div class="max-w-3xl mx-auto flex flex-col gap-3">
+          {ALL_FAQ.map((item) => (
+            <div class="border rounded-xl overflow-hidden faq-item" style="border-color: var(--color-border-custom); background-color: #fff;">
+              <button class="faq-toggle w-full flex items-center justify-between p-5 text-left" style="font-family: var(--font-body);" aria-expanded="false">
+                <span class="font-semibold text-base pr-4" style="color: var(--color-charcoal);">{item.question}</span>
+                <svg class="shrink-0 w-5 h-5 transition-transform duration-300 faq-chevron" style="color: var(--color-blue);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-content overflow-hidden transition-all duration-300" style="max-height: 0; opacity: 0;">
+                <p class="px-5 pb-5 text-base leading-relaxed" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.75;">
+                  {item.answer}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="text-center mt-12">
+          <p class="text-base mb-4" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.7;">
+            Don't see your question here? Contact us directly.
+          </p>
+          <a href={`tel:${NAP.phoneTel}`} class="inline-flex items-center gap-2 px-8 py-4 rounded-lg text-base font-semibold no-underline transition-all duration-200 hover:scale-[1.02]" style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);">
+            Call {NAP.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>
+
+<script>
+  document.querySelectorAll('.faq-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const content = item?.querySelector('.faq-content') as HTMLElement;
+      const chevron = item?.querySelector('.faq-chevron') as HTMLElement;
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-item').forEach((other) => {
+        if (other !== item) {
+          const otherContent = other.querySelector('.faq-content') as HTMLElement;
+          const otherChevron = other.querySelector('.faq-chevron') as HTMLElement;
+          other.querySelector('.faq-toggle')?.setAttribute('aria-expanded', 'false');
+          if (otherContent) { otherContent.style.maxHeight = '0'; otherContent.style.opacity = '0'; }
+          otherChevron?.classList.remove('rotate-180');
+        }
+      });
+      if (isOpen) {
+        btn.setAttribute('aria-expanded', 'false');
+        content.style.maxHeight = '0';
+        content.style.opacity = '0';
+        chevron?.classList.remove('rotate-180');
+      } else {
+        btn.setAttribute('aria-expanded', 'true');
+        content.style.maxHeight = '500px';
+        content.style.opacity = '1';
+        chevron?.classList.add('rotate-180');
+      }
+    });
+  });
+</script>

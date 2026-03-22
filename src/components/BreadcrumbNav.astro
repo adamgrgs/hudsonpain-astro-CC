@@ -1,0 +1,31 @@
+---
+import { ChevronRight } from 'lucide-astro';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="py-4">
+  <ol class="flex items-center gap-1.5 text-sm flex-wrap" style="font-family: var(--font-body);">
+    {items.map((item, i) => (
+      <li class="flex items-center gap-1.5">
+        {i > 0 && <ChevronRight size={14} style="color: var(--color-border-custom);" />}
+        {item.href ? (
+          <a href={item.href} class="no-underline transition-colors duration-200" style="color: var(--color-blue);">
+            {item.label}
+          </a>
+        ) : (
+          <span style="color: var(--color-charcoal); opacity: 0.6;">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

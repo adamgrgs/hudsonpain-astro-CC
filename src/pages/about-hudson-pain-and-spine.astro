@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NAP, PROVIDER, SERVICES, LOCATIONS, INSURANCE_CARRIERS } from '../lib/data';
+
+const conditions = SERVICES.filter((s) => s.category === 'conditions');
+const treatments = SERVICES.filter((s) => s.category === 'treatments');
+const vascular = SERVICES.filter((s) => s.category === 'vascular');
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  name: NAP.name,
+  description: `${NAP.name} is an interventional pain management practice serving Central and Northern New Jersey. Led by ${PROVIDER.fullName}, a double board-certified pain management specialist, the practice offers advanced, minimally invasive treatments for chronic pain conditions across three locations in Bergen, Passaic, and Middlesex counties.`,
+  url: NAP.website,
+  telephone: NAP.phoneTel,
+  email: NAP.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: NAP.street,
+    addressLocality: NAP.city,
+    addressRegion: NAP.state,
+    postalCode: NAP.zip,
+    addressCountry: "US",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: NAP.lat, longitude: NAP.lng },
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "17:00",
+  }],
+  medicalSpecialty: "Pain Medicine",
+  priceRange: "$$",
+  employee: {
+    "@type": "Physician",
+    name: PROVIDER.fullName,
+    medicalSpecialty: "Pain Medicine",
+    description: PROVIDER.bio,
+    qualification: PROVIDER.certifications,
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Pain Management Services",
+    itemListElement: SERVICES.map((s) => ({
+      "@type": "MedicalProcedure",
+      name: s.name,
+      description: s.description,
+      url: `${NAP.website}/services/${s.slug}`,
+    })),
+  },
+  location: LOCATIONS.map((loc) => ({
+    "@type": "MedicalClinic",
+    name: `${NAP.name} — ${loc.name}`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: loc.address,
+      addressLocality: loc.city,
+      addressRegion: loc.state,
+      postalCode: loc.zip,
+      addressCountry: "US",
+    },
+    geo: { "@type": "GeoCoordinates", latitude: loc.lat, longitude: loc.lng },
+    telephone: NAP.phoneTel,
+  })),
+};
+---
+
+<BaseLayout
+  title="About Hudson Pain and Spine | Interventional Pain Management — Englewood NJ"
+  description="Comprehensive information about Hudson Pain and Spine, an interventional pain management practice in Englewood, NJ, led by Dr. Saurabh Dang, MD, MBA."
+  canonical="https://www.hudsonpain.com/about-hudson-pain-and-spine"
+  schema={schema}
+>
+  <section class="py-16 md:py-20" style="background-color: #fff;">
+    <div class="container">
+      <div class="fade-up max-w-4xl mx-auto">
+
+        <h1 class="text-3xl md:text-4xl mb-6" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+          About Hudson Pain and Spine
+        </h1>
+
+        <p class="text-base leading-relaxed mb-6" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.85;">
+          Hudson Pain and Spine is an interventional pain management practice serving Central and Northern New Jersey. The practice is led by {PROVIDER.fullName}, a double board-certified specialist in Pain Medicine and Anesthesiology with fellowship training in Interventional Pain Management. Dr. Dang holds both an MD and an MBA, combining clinical expertise with healthcare leadership.
+        </p>
+
+        <p class="text-base leading-relaxed mb-10" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.85;">
+          {PROVIDER.bio}
+        </p>
+
+        <!-- Practice Details -->
+        <h2 class="text-2xl mb-4 mt-10" style="font-family: var(--font-heading); color: var(--color-charcoal);">Practice Information</h2>
+        <div class="p-6 rounded-xl border mb-10" style="background-color: var(--color-sky); border-color: var(--color-border-custom);">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm" style="font-family: var(--font-body); color: var(--color-charcoal);">
+            <div><strong>Practice Name:</strong> {NAP.name}</div>
+            <div><strong>Phone:</strong> {NAP.phone}</div>
+            <div><strong>Primary Address:</strong> {NAP.address}</div>
+            <div><strong>Fax:</strong> {NAP.fax}</div>
+            <div><strong>Email:</strong> {NAP.email}</div>
+            <div><strong>Hours:</strong> {NAP.hours}</div>
+            <div><strong>Website:</strong> {NAP.website}</div>
+            <div><strong>Parking:</strong> {NAP.parking}</div>
+          </div>
+        </div>
+
+        <!-- Provider -->
+        <h2 class="text-2xl mb-4 mt-10" style="font-family: var(--font-heading); color: var(--color-charcoal);">Lead Provider</h2>
+        <div class="p-6 rounded-xl border mb-10" style="background-color: var(--color-sky); border-color: var(--color-border-custom);">
+          <p class="text-base font-semibold mb-2" style="font-family: var(--font-body); color: var(--color-charcoal);">{PROVIDER.fullName}</p>
+          <p class="text-sm mb-3" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">{PROVIDER.title}</p>
+          <ul class="list-disc pl-5 text-sm flex flex-col gap-1" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+            {PROVIDER.certifications.map((cert) => (
+              <li>{cert}</li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Locations -->
+        <h2 class="text-2xl mb-4 mt-10" style="font-family: var(--font-heading); color: var(--color-charcoal);">Locations</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+          {LOCATIONS.map((loc) => (
+            <div class="p-5 rounded-xl border" style="background-color: var(--color-sky); border-color: var(--color-border-custom);">
+              <p class="font-semibold text-sm mb-1" style="font-family: var(--font-body); color: var(--color-charcoal);">{loc.name}{loc.isPrimary ? ' (Primary)' : ''}</p>
+              <p class="text-sm" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+                {loc.address}<br />{loc.city}, {loc.state} {loc.zip}<br />{loc.county}<br />Hours: {loc.hours}
+              </p>
+              <p class="text-xs mt-2" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.65;">
+                Serving: {loc.communities.join(', ')}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Services -->
+        <h2 class="text-2xl mb-4 mt-10" style="font-family: var(--font-heading); color: var(--color-charcoal);">Conditions Treated</h2>
+        <ul class="list-disc pl-5 mb-8 text-sm columns-2 gap-6" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+          {conditions.map((s) => <li class="mb-1">{s.name}</li>)}
+        </ul>
+
+        <h2 class="text-2xl mb-4 mt-10" style="font-family: var(--font-heading); color: var(--color-charcoal);">Treatment Options</h2>
+        <ul class="list-disc pl-5 mb-8 text-sm columns-2 gap-6" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+          {treatments.map((s) => <li class="mb-1">{s.name}</li>)}
+        </ul>
+
+        <h2 class="text-2xl mb-4 mt-10" style="font-family: var(--font-heading); color: var(--color-charcoal);">Vascular Care</h2>
+        <ul class="list-disc pl-5 mb-8 text-sm columns-2 gap-6" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+          {vascular.map((s) => <li class="mb-1">{s.name}</li>)}
+        </ul>
+
+        <!-- Insurance -->
+        <h2 class="text-2xl mb-4 mt-10" style="font-family: var(--font-heading); color: var(--color-charcoal);">Insurance Accepted</h2>
+        <ul class="list-disc pl-5 mb-8 text-sm columns-2 gap-6" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+          {INSURANCE_CARRIERS.map((c) => <li class="mb-1">{c}</li>)}
+        </ul>
+
+        <!-- Appointment -->
+        <h2 class="text-2xl mb-4 mt-10" style="font-family: var(--font-heading); color: var(--color-charcoal);">Schedule an Appointment</h2>
+        <p class="text-base leading-relaxed mb-4" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.85;">
+          To schedule a consultation with {PROVIDER.name}, call <a href={`tel:${NAP.phoneTel}`} style="color: var(--color-blue);">{NAP.phone}</a> or book online through <a href={NAP.zocdocUrl} target="_blank" rel="noopener noreferrer" style="color: var(--color-blue);">Zocdoc</a>. Hudson Pain and Spine is currently accepting new patients at all three New Jersey locations.
+        </p>
+
+      </div>
+    </div>
+  </section>
+</BaseLayout>

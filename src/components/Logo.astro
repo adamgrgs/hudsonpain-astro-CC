@@ -1,0 +1,49 @@
+---
+interface Props {
+  variant?: 'full' | 'icon' | 'white';
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+}
+
+const { variant = 'full', size = 'md', className = '' } = Astro.props;
+
+const LOGO_ICON_URL = "https://d2xsxph8kpxj0f.cloudfront.net/109887639/N7rydm236tJ9HehotJBRRP/hudson-logo-icon_5f5519e3.png";
+const LOGO_ICON_WHITE_URL = "https://d2xsxph8kpxj0f.cloudfront.net/109887639/N7rydm236tJ9HehotJBRRP/hudson-logo-icon-white_29a16e5c.png";
+
+const sizes = {
+  sm: { icon: 32, text: 'text-base', sub: 'text-[9px]' },
+  md: { icon: 40, text: 'text-xl', sub: 'text-[10px]' },
+  lg: { icon: 56, text: 'text-2xl', sub: 'text-xs' },
+};
+
+const s = sizes[size];
+const isWhite = variant === 'white';
+const textColor = isWhite ? '#ffffff' : '#1a3a5c';
+const ampColor = isWhite ? 'rgba(255,255,255,0.7)' : '#1a6fc4';
+const imgSrc = isWhite ? LOGO_ICON_WHITE_URL : LOGO_ICON_URL;
+---
+
+{variant === 'icon' ? (
+  <div class={className}>
+    <img src={imgSrc} alt="Hudson Pain and Spine" width={s.icon} height={s.icon} style={`width: ${s.icon}px; height: ${s.icon}px;`} />
+  </div>
+) : (
+  <div class={`flex items-center gap-2.5 ${className}`}>
+    <img src={imgSrc} alt="Hudson Pain and Spine logo" width={s.icon} height={s.icon} style={`width: ${s.icon}px; height: ${s.icon}px;`} />
+    <div class="flex flex-col leading-none">
+      <span
+        class={`${s.text} font-bold tracking-tight`}
+        style={`font-family: var(--font-heading); color: ${textColor}; line-height: 1.1;`}
+      >
+        <span>Hudson </span>
+        <span style={`color: ${ampColor};`}>Pain &amp; Spine</span>
+      </span>
+      <span
+        class={`${s.sub} font-semibold uppercase tracking-[0.2em] mt-0.5`}
+        style={`font-family: var(--font-body); color: ${isWhite ? 'rgba(255,255,255,0.7)' : '#5a8ab5'}; line-height: 1;`}
+      >
+        Interventional Pain Management
+      </span>
+    </div>
+  </div>
+)}

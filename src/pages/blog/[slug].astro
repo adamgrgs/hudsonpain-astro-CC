@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTASection from '../../components/CTASection.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import { NAP, PROVIDER, BLOG_POSTS, SERVICES } from '../../lib/data';
+import { Calendar, Clock, User, ChevronRight } from 'lucide-astro';
+
+export function getStaticPaths() {
+  return BLOG_POSTS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+
+const relatedService = SERVICES.find((s) => `/services/${s.slug}` === post.serviceLink);
+
+// Convert markdown-like content to HTML
+function markdownToHtml(text: string): string {
+  let html = text
+    // Headers
+    .replace(/^### (.+)$/gm, '<h3 style="font-family: var(--font-heading); color: var(--color-charcoal);">$1</h3>')
+    .replace(/^## (.+)$/gm, '<h2 style="font-family: var(--font-heading); color: var(--color-charcoal);">$1</h2>')
+    // Bold
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    // Italic
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    // Unordered lists
+    .replace(/^- (.+)$/gm, '<li>$1</li>')
+    // Paragraphs — wrap non-tag lines
+    .replace(/^(?!<[hulo]|<li)(.*\S.*)$/gm, '<p style="font-family: var(--font-body); color: var(--color-charcoal);">$1</p>');
+
+  // Wrap consecutive <li> in <ul>
+  html = html.replace(/(<li>[\s\S]*?<\/li>)(?:\s*(?=<li>))?/g, (match) => match);
+  html = html.replace(/((?:<li>.*<\/li>\s*)+)/g, '<ul class="space-y-2 my-4 ml-6 list-disc" style="font-family: var(--font-body); color: var(--color-charcoal);">$1</ul>');
+
+  return html;
+}
+
+const contentHtml = markdownToHtml(post.content);
+
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.description,
+  datePublished: post.publishedDate,
+  author: {
+    "@type": "Person",
+    name: post.author,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: NAP.name,
+    url: NAP.website,
+  },
+  url: `${NAP.website}/blog/${post.slug}`,
+  mainEntityOfPage: `${NAP.website}/blog/${post.slug}`,
+};
+---
+
+<BaseLayout
+  title={`${post.title} | ${NAP.name}`}
+  description={post.description}
+  canonical={`${NAP.website}/blog/${post.slug}`}
+  schema={blogSchema}
+>
+  <!-- Hero -->
+  <section class="relative py-16 md:py-24" style="background-color: var(--color-charcoal);">
+    <div class="container relative z-10">
+      <BreadcrumbNav items={[
+        { label: "Home", href: "/" },
+        { label: "Blog", href: "/blog" },
+        { label: post.title },
+      ]} />
+      <h1 class="text-3xl md:text-4xl lg:text-5xl leading-tight max-w-3xl mt-2" style="font-family: var(--font-heading); color: #fff;">
+        {post.title}
+      </h1>
+      <div class="flex flex-wrap items-center gap-4 mt-6 text-sm" style="font-family: var(--font-body); color: rgba(255,255,255,0.7);">
+        <span class="flex items-center gap-1.5">
+          <Calendar size={14} />
+          {new Date(post.publishedDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+        </span>
+        <span class="flex items-center gap-1.5">
+          <User size={14} />
+          {post.author}
+        </span>
+        <span class="flex items-center gap-1.5">
+          <Clock size={14} />
+          {post.readTime}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article + Sidebar -->
+  <section class="py-16 md:py-24 fade-up" style="background-color: #fff;">
+    <div class="container">
+      <div class="grid lg:grid-cols-3 gap-12">
+        <!-- Article -->
+        <article class="lg:col-span-2">
+          <div class="prose max-w-none" set:html={contentHtml} />
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-1">
+          <!-- Author -->
+          <div class="rounded-xl p-6 mb-8" style="background-color: var(--color-sky); border: 1px solid var(--color-border-custom);">
+            <div class="flex items-center gap-4 mb-4">
+              <img src={PROVIDER.photo} alt={PROVIDER.fullName} class="w-14 h-14 rounded-full object-cover" width={56} height={56} />
+              <div>
+                <h3 class="text-base font-semibold" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+                  {PROVIDER.fullName}
+                </h3>
+                <p class="text-xs" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.6;">
+                  {PROVIDER.title}
+                </p>
+              </div>
+            </div>
+            <p class="text-sm leading-relaxed" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+              {PROVIDER.certifications[0]}
+            </p>
+          </div>
+
+          <!-- Related Service -->
+          {relatedService && (
+            <div class="rounded-xl p-6 mb-8" style="background-color: var(--color-sky); border: 1px solid var(--color-border-custom);">
+              <h3 class="text-lg mb-3" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+                Related Service
+              </h3>
+              <a
+                href={post.serviceLink}
+                class="flex items-center gap-2 text-sm no-underline font-semibold transition-colors duration-200"
+                style="font-family: var(--font-body); color: var(--color-blue);"
+              >
+                <ChevronRight size={14} />
+                {relatedService.name}
+              </a>
+              <p class="text-xs mt-2 leading-relaxed" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.7;">
+                {relatedService.description}
+              </p>
+            </div>
+          )}
+
+          <!-- CTA Card -->
+          <div class="rounded-xl p-6" style="background-color: var(--color-blue);">
+            <h3 class="text-lg mb-2" style="font-family: var(--font-heading); color: #fff;">
+              Have Questions?
+            </h3>
+            <p class="text-sm mb-4" style="font-family: var(--font-body); color: rgba(255,255,255,0.85);">
+              Schedule a consultation with {PROVIDER.name} to discuss your treatment options.
+            </p>
+            <a
+              href={`tel:${NAP.phoneTel}`}
+              class="block w-full text-center px-6 py-3 rounded-lg text-sm font-semibold no-underline transition-all duration-200 hover:scale-[1.02]"
+              style="background-color: #fff; color: var(--color-blue); font-family: var(--font-body);"
+            >
+              Call {NAP.phone}
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection />
+</BaseLayout>

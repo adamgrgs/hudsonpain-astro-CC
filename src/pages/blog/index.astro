@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTASection from '../../components/CTASection.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import { NAP, BLOG_POSTS } from '../../lib/data';
+import { Calendar, Clock, User, Tag } from 'lucide-astro';
+---
+
+<BaseLayout
+  title={`Pain Management Blog | ${NAP.name}`}
+  description="Read the latest articles on pain management, treatment options, and patient education from Dr. Saurabh Dang at Hudson Pain and Spine."
+  canonical={`${NAP.website}/blog`}
+>
+  <!-- Hero -->
+  <section class="relative py-16 md:py-24" style="background-color: var(--color-charcoal);">
+    <div class="container relative z-10">
+      <BreadcrumbNav items={[
+        { label: "Home", href: "/" },
+        { label: "Blog" },
+      ]} />
+      <h1 class="text-4xl md:text-5xl lg:text-6xl leading-tight max-w-3xl mt-2" style="font-family: var(--font-heading); color: #fff;">
+        Pain Management Blog
+      </h1>
+      <p class="text-lg md:text-xl mt-4 max-w-2xl leading-relaxed" style="font-family: var(--font-body); color: rgba(255,255,255,0.9);">
+        Expert insights on pain conditions, treatments, and wellness from {NAP.name}.
+      </p>
+    </div>
+  </section>
+
+  <!-- Blog Grid -->
+  <section class="py-16 md:py-24 fade-up" style="background-color: #fff;">
+    <div class="container">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {BLOG_POSTS.map((post) => (
+          <a
+            href={`/blog/${post.slug}`}
+            class="group block rounded-xl overflow-hidden no-underline transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
+            style="border: 1px solid var(--color-border-custom);"
+          >
+            <div class="p-4" style="background-color: var(--color-blue);">
+              <span class="text-xs font-semibold uppercase tracking-wider" style="font-family: var(--font-body); color: rgba(255,255,255,0.85);">
+                {post.category}
+              </span>
+            </div>
+            <div class="p-6">
+              <h2 class="text-xl mb-3 leading-snug" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+                {post.title}
+              </h2>
+              <p class="text-sm leading-relaxed mb-4" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.75;">
+                {post.description}
+              </p>
+              <div class="flex flex-wrap items-center gap-4 text-xs" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.6;">
+                <span class="flex items-center gap-1">
+                  <Calendar size={12} />
+                  {new Date(post.publishedDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                </span>
+                <span class="flex items-center gap-1">
+                  <User size={12} />
+                  {post.author}
+                </span>
+                <span class="flex items-center gap-1">
+                  <Clock size={12} />
+                  {post.readTime}
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection />
+</BaseLayout>

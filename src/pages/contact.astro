@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+import BreadcrumbNav from '../components/BreadcrumbNav.astro';
+import { NAP, IMAGES, LOCATIONS } from '../lib/data';
+import { Phone, Mail, MapPin, Clock, Send } from 'lucide-astro';
+---
+
+<BaseLayout
+  title={`Contact Us | ${NAP.name}`}
+  description={`Contact Hudson Pain and Spine in Englewood, NJ. Call ${NAP.phone} or fill out our contact form to schedule an appointment with Dr. Saurabh Dang.`}
+  canonical={`${NAP.website}/contact`}
+>
+  <!-- Hero -->
+  <section class="relative min-h-[400px] md:min-h-[500px] flex items-center">
+    <div class="absolute inset-0">
+      <img src={IMAGES.heroContact} alt="Contact Hudson Pain and Spine" class="w-full h-full object-cover" width={1920} height={600} fetchpriority="high" />
+      <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(45,52,54,0.82) 0%, rgba(45,52,54,0.55) 100%);"></div>
+    </div>
+    <div class="container relative z-10 py-20 md:py-28">
+      <BreadcrumbNav items={[
+        { label: "Home", href: "/" },
+        { label: "Contact" },
+      ]} />
+      <h1 class="text-4xl md:text-5xl lg:text-6xl leading-tight max-w-3xl" style="font-family: var(--font-heading); color: #fff;">
+        Contact Us
+      </h1>
+      <p class="text-lg md:text-xl mt-4 max-w-2xl leading-relaxed" style="font-family: var(--font-body); color: rgba(255,255,255,0.9);">
+        Get in touch with our team to schedule your appointment or ask a question.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Form + Info -->
+  <section class="py-16 md:py-24 fade-up" style="background-color: #fff;">
+    <div class="container">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+        <!-- Form -->
+        <div>
+          <h2 class="text-3xl mb-2" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+            Send Us a Message
+          </h2>
+          <p class="text-base mb-8" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.7;">
+            Fill out the form below and our team will get back to you within one business day.
+          </p>
+
+          <form action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
+            <input type="hidden" name="access_key" value="f94ec213-097b-4af0-a3e1-e8bcf5e37e66" />
+            <input type="hidden" name="subject" value="New Contact Form Submission - Hudson Pain and Spine" />
+            <input type="hidden" name="redirect" value={`${NAP.website}/contact?success=true`} />
+
+            <!-- Name -->
+            <div>
+              <label for="name" class="block text-sm font-semibold mb-2" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                Full Name *
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="John Doe"
+                class="w-full px-4 py-3 rounded-lg text-base outline-none transition-colors duration-200"
+                style="font-family: var(--font-body); color: var(--color-charcoal); border: 1px solid var(--color-border-custom); background-color: var(--color-sky);"
+              />
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label for="email" class="block text-sm font-semibold mb-2" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                Email Address *
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="john@example.com"
+                class="w-full px-4 py-3 rounded-lg text-base outline-none transition-colors duration-200"
+                style="font-family: var(--font-body); color: var(--color-charcoal); border: 1px solid var(--color-border-custom); background-color: var(--color-sky);"
+              />
+            </div>
+
+            <!-- Phone -->
+            <div>
+              <label for="phone" class="block text-sm font-semibold mb-2" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                Phone Number
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="(201) 555-0100"
+                class="w-full px-4 py-3 rounded-lg text-base outline-none transition-colors duration-200"
+                style="font-family: var(--font-body); color: var(--color-charcoal); border: 1px solid var(--color-border-custom); background-color: var(--color-sky);"
+              />
+            </div>
+
+            <!-- Preferred Location -->
+            <div>
+              <label for="location" class="block text-sm font-semibold mb-2" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                Preferred Location
+              </label>
+              <select
+                id="location"
+                name="location"
+                class="w-full px-4 py-3 rounded-lg text-base outline-none transition-colors duration-200 appearance-none"
+                style="font-family: var(--font-body); color: var(--color-charcoal); border: 1px solid var(--color-border-custom); background-color: var(--color-sky);"
+              >
+                <option value="">Select a location</option>
+                {LOCATIONS.map((loc) => (
+                  <option value={loc.name}>{loc.name} — {loc.city}, {loc.state}</option>
+                ))}
+              </select>
+            </div>
+
+            <!-- Message -->
+            <div>
+              <label for="message" class="block text-sm font-semibold mb-2" style="font-family: var(--font-body); color: var(--color-charcoal);">
+                Message *
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows={5}
+                placeholder="Tell us about your condition or how we can help..."
+                class="w-full px-4 py-3 rounded-lg text-base outline-none transition-colors duration-200 resize-vertical"
+                style="font-family: var(--font-body); color: var(--color-charcoal); border: 1px solid var(--color-border-custom); background-color: var(--color-sky);"
+              ></textarea>
+            </div>
+
+            <!-- Honeypot -->
+            <div class="hidden">
+              <input type="text" name="botcheck" />
+            </div>
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 rounded-lg text-base font-semibold no-underline transition-all duration-200 hover:scale-[1.02] cursor-pointer"
+              style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body); border: none;"
+            >
+              <Send size={18} />
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Info + Map -->
+        <div>
+          <h2 class="text-3xl mb-2" style="font-family: var(--font-heading); color: var(--color-charcoal);">
+            Get in Touch
+          </h2>
+          <p class="text-base mb-8" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.7;">
+            Visit us at our primary Englewood location or call to schedule at any of our offices.
+          </p>
+
+          <!-- Contact Details -->
+          <div class="space-y-6 mb-10">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: var(--color-sky);">
+                <MapPin size={18} style="color: var(--color-blue);" />
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold mb-1" style="font-family: var(--font-body); color: var(--color-charcoal);">Address</h3>
+                <a href={NAP.mapsUrl} target="_blank" rel="noopener noreferrer" class="text-sm no-underline" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+                  {NAP.address}
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: var(--color-sky);">
+                <Phone size={18} style="color: var(--color-blue);" />
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold mb-1" style="font-family: var(--font-body); color: var(--color-charcoal);">Phone</h3>
+                <a href={`tel:${NAP.phoneTel}`} class="text-sm no-underline" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+                  {NAP.phone}
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: var(--color-sky);">
+                <Mail size={18} style="color: var(--color-blue);" />
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold mb-1" style="font-family: var(--font-body); color: var(--color-charcoal);">Email</h3>
+                <a href={`mailto:${NAP.email}`} class="text-sm no-underline" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+                  {NAP.email}
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: var(--color-sky);">
+                <Clock size={18} style="color: var(--color-blue);" />
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold mb-1" style="font-family: var(--font-body); color: var(--color-charcoal);">Office Hours</h3>
+                <p class="text-sm" style="font-family: var(--font-body); color: var(--color-charcoal); opacity: 0.8;">
+                  {NAP.hours}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map -->
+          <div class="rounded-xl overflow-hidden" style="border: 1px solid var(--color-border-custom);">
+            <iframe
+              src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${encodeURIComponent(NAP.address)}`}
+              width="100%"
+              height="300"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Hudson Pain and Spine location map"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection variant="sky" />
+</BaseLayout>

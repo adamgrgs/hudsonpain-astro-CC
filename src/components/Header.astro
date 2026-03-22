@@ -1,0 +1,115 @@
+---
+import { NAP, NAV_LINKS } from '../lib/data';
+import { Phone, Menu, X } from 'lucide-astro';
+import Logo from './Logo.astro';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 left-0 right-0 z-50 bg-white transition-all duration-300"
+  style="border-bottom: 1px solid var(--color-border-custom);"
+>
+  <div class="container">
+    <div class="flex items-center justify-between h-[72px] md:h-[80px]">
+      <!-- Logo -->
+      <a href="/" class="no-underline shrink-0">
+        <Logo size="md" variant="full" />
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8">
+        {NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-semibold tracking-wide uppercase no-underline transition-colors duration-200"
+            style={`font-family: var(--font-body); color: ${currentPath === link.href ? 'var(--color-blue)' : 'var(--color-charcoal)'};`}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Phone CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href={`tel:${NAP.phoneTel}`}
+          class="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold no-underline transition-all duration-200 hover:scale-[1.02]"
+          style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);"
+        >
+          <Phone size={16} />
+          {NAP.phone}
+        </a>
+        <a
+          href={`tel:${NAP.phoneTel}`}
+          class="sm:hidden flex items-center justify-center w-10 h-10 rounded-lg"
+          style="background-color: var(--color-blue); color: #fff;"
+          aria-label="Call Hudson Pain and Spine"
+        >
+          <Phone size={18} />
+        </a>
+        <button
+          id="mobile-menu-btn"
+          class="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg"
+          style="color: var(--color-charcoal);"
+          aria-label="Open menu"
+        >
+          <Menu size={24} id="menu-icon-open" />
+          <X size={24} id="menu-icon-close" class="hidden" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="lg:hidden border-t hidden" style="border-color: var(--color-border-custom); background-color: #fff;">
+    <nav class="container py-4 flex flex-col gap-1">
+      {NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          class="py-3 px-4 rounded-lg text-base font-semibold no-underline transition-colors duration-200"
+          style={`font-family: var(--font-body); color: ${currentPath === link.href ? 'var(--color-blue)' : 'var(--color-charcoal)'}; background-color: ${currentPath === link.href ? 'var(--color-sky)' : 'transparent'};`}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href={NAP.zocdocUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 flex items-center justify-center gap-2 py-3 rounded-lg text-base font-semibold no-underline"
+        style="background-color: var(--color-blue); color: #fff; font-family: var(--font-body);"
+      >
+        Book Online
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  btn?.addEventListener('click', () => {
+    const isOpen = !menu?.classList.contains('hidden');
+    menu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+    btn.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+  });
+
+  // Header scroll effect
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      header?.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm');
+      header?.style.setProperty('border-bottom', 'none');
+    } else {
+      header?.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm');
+      header?.style.setProperty('border-bottom', '1px solid var(--color-border-custom)');
+    }
+  }, { passive: true });
+</script>
